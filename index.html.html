@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEasy - Prototipo App</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: white;
+            padding: 0;
+            margin: 0;
+        }
+        
+        @media print {
+            .page-break {
+                page-break-after: always;
+            }
+            body {
+                background: white;
+            }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0;
+            background: white;
+        }
+        
+        .title {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            margin-bottom: 0;
+        }
+        
+        .title h1 {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .title p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .screens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .phone-mockup {
+            background: #1a1a2e;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 25px;
+            background: #0f0f1e;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        
+        .screen {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            min-height: 600px;
+            position: relative;
+        }
+        
+        .screen-header {
+            padding: 60px 25px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .screen-header h2 {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .screen-header p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .screen-content {
+            padding: 25px;
+        }
+        
+        .logo {
+            font-size: 3em;
+            text-align: center;
+            margin: 80px 0 30px;
+        }
+        
+        .app-name {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 60px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0e7ff 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-placeholder::before {
+            content: '📍';
+            font-size: 4em;
+            position: absolute;
+        }
+        
+        .parking-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .parking-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .parking-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        
+        .parking-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .parking-price {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+        
+        .parking-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .parking-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .rating {
+            color: #ffa500;
+            font-weight: 600;
+        }
+        
+        .filter-chips {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .chip {
+            padding: 10px 18px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #666;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .chip.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .booking-summary {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .booking-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+        
+        .booking-row.total {
+            border-top: 2px solid #e0e0e0;
+            padding-top: 12px;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #667eea;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-completed {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8em;
+        }
+        
+        .info-text {
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            padding: 30px 25px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: white;
+        }
+        
+        .profile-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .profile-email {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .menu-item:hover {
+            background: #f8f9ff;
+        }
+        
+        .menu-item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .menu-icon {
+            font-size: 1.5em;
+        }
+        
+        .menu-text {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .search-btn {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+        
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #999;
+            font-size: 0.75em;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-icon {
+            font-size: 1.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <h1>🅿️ ParkEasy</h1>
+            <p>Prototipo de App - Parqueaderos Compartidos</p>
+        </div>
+        
+        <div class="screens-grid">
+            <!-- Pantalla 1: Splash/Onboarding -->
+            <div class="phone-mockup">
+                <div class="screen">
+                    <div class="screen-content">
+                        <div class="logo">🅿️</div>
+                        <div class="app-name">ParkEasy</div>
+                        <div class="tagline">Encuentra parqueadero fácil y económico</div>
+                        
+                        <button class="btn btn-primary">Buscar Parqueadero</button>
+                        <button class="btn btn-secondary">Ofrecer mi Espacio</button>
+                        
+                        <div style="text-align: center; margin-top: 40px; color: #999; font-size: 0.9em;">
+                            <p>¿Ya tienes cuenta? <strong style="color: #667eea; cursor: pointer;">Iniciar Sesión</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pantalla 2: Búsqueda/Mapa -->
+            <div class="phone-mockup">
+                <div class="screen">
+                    <div class="screen-header">
+                        <h2>Buscar Parqueadero</h2>
+                        <p>Encuentra espacios cerca de ti</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="search-bar">
+                            <input type="text" class="search-input" placeholder="¿A dónde vas?">
+                            <button class="search-btn">🔍</button>
+                        </div>
+                        
+                        <div class="filter-chips">
+                            <div class="chip active">Cerca de mí</div>
+                            <div class="chip">Más baratos</div>
+                            <div class="chip">Mejor calificados</div>
+                        </div>
+                        
+                        <div class="map-placeholder">
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #667eea; font-weight: 600;">
+                                Mapa Interactivo<br>
+                                <small style="font-size: 0.8em; opacity: 0.7;">Con espacios disponibles</small>
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin-bottom: 15px; color: #333;">Espacios Disponibles</h3>
+                        
+                        <div class="parking-card">
+                            <div class="parking-card-header">
+                                <div class="parking-name">Garaje Chapinero</div>
+                                <div class="parking-price">$2,500/h</div>
+                            </div>
+                            <div class="parking-info">
+                                <span>📍 0.5 km</span>
+                                <span class="rating">⭐ 4.8</span>
+                                <span>🚗 Disponible</span>
+                            </div>
+                        </div>
+                        
+                        <div class="parking-card">
+                            <div class="parking-card-header">
+                                <div class="parking-name">Cochera El Retiro</div>
+                                <div class="parking-price">$3,000/h</div>
+                            </div>
+                            <div class="parking-info">
+                                <span>📍 0.8 km</span>
+                                <span class="rating">⭐ 4.9</span>
+                                <span>🚗 Disponible</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bottom-nav">
+                        <div class="nav-item active">
+                            <div class="nav-icon">🏠</div>
+                            <div>Inicio</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">🔍</div>
+                            <div>Buscar</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">📋</div>
+                            <div>Reservas</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">👤</div>
+                            <div>Perfil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pantalla 3: Detalle del Parqueadero -->
+            <div class="phone-mockup">
+                <div class="screen">
+                    <div class="screen-header">
+                        <h2>Garaje Chapinero</h2>
+                        <p>Calle 63 #7-45, Chapinero</p>
+                    </div>
+                    <div class="screen-content">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <div>
+                                <div style="font-size: 2em; font-weight: 700; color: #667eea;">$2,500/hora</div>
+                                <div style="color: #666; font-size: 0.9em;">60% más barato que comerciales</div>
+                            </div>
+                            <div class="rating" style="font-size: 1.5em;">⭐ 4.8</div>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="color: #333; margin-bottom: 10px;">Información</h4>
+                            <div style="display: grid; gap: 10px; font-size: 0.9em; color: #666;">
+                                <div>📍 0.5 km de tu ubicación</div>
+                                <div>🚗 Espacio cubierto</div>
+                                <div>📷 Cámaras de seguridad</div>
+                                <div>✅ Verificado por ParkEasy</div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>¿Cuándo necesitas parquear?</label>
+                            <input type="datetime-local" value="2025-01-15T09:00">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>¿Por cuánto tiempo?</label>
+                            <input type="number" value="2" placeholder="Horas">
+                        </div>
+                        
+                        <div class="booking-summary">
+                            <div class="booking-row">
+                                <span>Tarifa por hora</span>
+                                <span>$2,500</span>
+                            </div>
+                            <div class="booking-row">
+                                <span>Tiempo (2 horas)</span>
+                                <span>$5,000</span>
+                            </div>
+                            <div class="booking-row">
+                                <span>Comisión ParkEasy</span>
+                                <span>$1,000</span>
+                            </div>
+                            <div class="booking-row total">
+                                <span>Total</span>
+                                <span>$6,000</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary">Reservar Ahora</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pantalla 4: Reserva Activa -->
+            <div class="phone-mockup">
+                <div class="screen">
+                    <div class="screen-header">
+                        <h2>Tu Reserva</h2>
+                        <p>Activa ahora</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="status-badge status-active">✓ Reserva Confirmada</div>
+                        
+                        <div style="background: #f8f9ff; padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                            <h3 style="color: #333; margin-bottom: 15px;">Garaje Chapinero</h3>
+                            <div style="display: grid; gap: 12px; font-size: 0.95em; color: #666;">
+                                <div><strong>Dirección:</strong> Calle 63 #7-45</div>
+                                <div><strong>Hora entrada:</strong> Hoy, 9:00 AM</div>
+                                <div><strong>Hora salida:</strong> Hoy, 11:00 AM</div>
+                                <div><strong>Tiempo:</strong> 2 horas</div>
+                                <div><strong>Total pagado:</strong> <span style="color: #667eea; font-weight: 700;">$6,000</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="qr-code">
+                            <div style="font-size: 0.3em; text-align: center;">
+                                📱<br>
+                                <span style="font-size: 0.4em;">QR CODE</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-text">
+                            Muestra este código QR al propietario<br>
+                            al llegar al parqueadero
+                        </div>
+                        
+                        <button class="btn btn-secondary" style="margin-top: 30px;">📍 Ver en Mapa</button>
+                        <button class="btn btn-secondary">📞 Contactar Propietario</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pantalla 5: Perfil de Usuario -->
+            <div class="phone-mockup">
+                <div class="screen">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-name">Carlos Mendoza</div>
+                        <div class="profile-email">carlos.mendoza@email.com</div>
+                    </div>
+                    
+                    <div class="screen-content" style="padding-top: 0;">
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">📋</div>
+                                <div class="menu-text">Mis Reservas</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">💳</div>
+                                <div class="menu-text">Métodos de Pago</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">🚗</div>
+                                <div class="menu-text">Mis Vehículos</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">⭐</div>
+                                <div class="menu-text">Favoritos</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">🏠</div>
+                                <div class="menu-text">Ofrecer mi Espacio</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">💰</div>
+                                <div class="menu-text">Mis Ganancias</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">❓</div>
+                                <div class="menu-text">Ayuda y Soporte</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-left">
+                                <div class="menu-icon">⚙️</div>
+                                <div class="menu-text">Configuración</div>
+                            </div>
+                            <div>›</div>
+                        </div>
+                        
+                        <button class="btn btn-secondary" style="margin-top: 30px;">Cerrar Sesión</button>
+                    </div>
+                    
+                    <div class="bottom-nav">
+                        <div class="nav-item">
+                            <div class="nav-icon">🏠</div>
+                            <div>Inicio</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">🔍</div>
+                            <div>Buscar</div>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">📋</div>
+                            <div>Reservas</div>
+                        </div>
+                        <div class="nav-item active">
+                            <div class="nav-icon">👤</div>
+                            <div>Perfil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+</body>
+</html>
